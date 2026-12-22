@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Predict an attack</title>
+<meta name="claude:search" content="A prediction form for network connections. Visitors enter values such as protocol, bytes and error rates, and a recurrent neural network instantly shows whether the connection looks normal or like an attack, with a risk score. Teal and sand colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap"><link rel="stylesheet" href="site.css">
+<style>
+.w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:start}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 30px}.g small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:4px}.g label{align-self:start}
+input:invalid{border-color:var(--c1)}
+#out{padding:28px;border-radius:6px;background:var(--sand);color:var(--sandink);position:sticky;top:16px}
+#m{height:16px;background:color-mix(in srgb,currentColor 18%,transparent);border-radius:3px;margin:16px 0 22px}#m i{display:block;height:100%;width:0;background:#d81b66;border-radius:3px;transition:width .3s}
+.pb{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-top:9px}.pb div{height:14px;background:color-mix(in srgb,currentColor 14%,transparent);border-radius:3px}.pb i{display:block;height:100%;background:var(--k);border-radius:3px}.pb b{text-align:right}
+#out .note{color:inherit}
+@media(max-width:760px){.w{grid-template-columns:1fr}#out{position:static;order:-1;padding:22px}}
+</style></head><body>
+<header class="top"><nav aria-label="Site"><a href="index.html">The paper</a><a href="predict.html" aria-current="page">Predict</a><a href="app.html">Live system</a><a href="model.html">Test results</a></nav>
+<div class="lead"><h1>Enter the values and get a prediction</h1><p>Describe a network connection. The trained neural network checks it as you type and says whether it looks normal or like an attack.</p></div></header>
+<main class="band"><div class="bar" style="margin-bottom:26px"><b>Start from an example</b><span class="bar" id="ex"></span></div>
+<div class="w"><form id="f"></form><section id="out" aria-live="polite"><div class="big" id="r">Loading</div><p id="t">The model is loading.</p><div id="m"><i></i></div><div id="p"></div><p class="note" id="n"></p></section></div></main>
+<footer class="top foot">The model learned from NSL-KDD, a recorded research dataset. It does not read your own network and can be wrong.</footer>
+<script src="core.js"></script><script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// [column, label, help, max]
+const GR=[['The connection',[[1,'Protocol','How the data travels'],[2,'Service','What is being contacted'],[3,'Connection flag','SF means it finished normally, S0 means no reply'],[0,'Duration','Seconds',60000],[4,'Bytes sent','From source to destination',2e9],[5,'Bytes received','From destination to source',2e9]]],
+['Login activity',[[10,'Failed logins','Number of wrong attempts',100],[11,'Logged in','Did the login succeed?'],[9,'Sensitive actions','Such as opening system folders',200],[13,'Root shell opened','Was admin access gained?']]],
+['Traffic in the last 2 seconds',[[22,'Connections to this host','0 to 511',511],[23,'Connections to this service','0 to 511',511],[24,'SYN error rate','0 to 1',1],[26,'Rejected rate','0 to 1',1],[28,'Same service rate','0 to 1',1]]],
+['Last 100 connections to the destination',[[31,'Connections counted','0 to 255',255],[32,'To the same service','0 to 255',255],[33,'Same service rate','0 to 1',1],[37,'SYN error rate','0 to 1',1],[39,'Rejected rate','0 to 1',1]]]];
+const ALL=GR.flatMap(g=>g[1]),NM=['Normal','DoS','Probe','R2L','U2R'];let M,S,cur,ix=[0,0,0,0,0];
+function form(){$('f').innerHTML=GR.map(([h,fs])=>`<h2 style="font-size:24px">${h}</h2><div class="g">${fs.map(([i,l,s,mx])=>{const yn=i===11||i===13,o=yn?[['0','No'],['1','Yes']]:i&&i<4?[...new Set([...M.cols.filter(c=>c[0]===i).map(c=>c[1]),cur[i]])].map(v=>[v,v]):0;return`<label for="v${i}">${l}${o?`<select id="v${i}">${o.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(cur[i])?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input id="v${i}" type="number" inputmode="decimal" min="0" max="${mx}" step="any" required value="${esc(+cur[i])}">`}<small>${s}</small></label>`}).join('')}</div>`).join('')}
+function run(){const bad=ALL.find(([i])=>!$('v'+i).checkValidity());if(bad){$('r').textContent='Check a value';$('t').textContent=`${bad[1]} must be a number from 0 to ${bad[3].toLocaleString()}.`;$('m').firstChild.style.width=0;$('p').innerHTML='';return}
+ const q=M.predict(cur);$('r').textContent=q.k?NM[q.k]+' attack':'Normal';$('t').textContent=`${q.level} risk, score ${q.risk.toFixed(0)} of 100. This looks like ${ABOUT[q.k]}.`;$('m').firstChild.style.width=q.risk+'%';
+ $('p').innerHTML=q.p.map((v,i)=>`<div class="pb"><span>${NM[i]}</span><div><i style="width:${v*100}%;--k:${['#1b8a8f','#d81b66','#d98f00','#6a3fb5','#0d2c34'][i]}"></i></div><b>${(v*100).toFixed(1)}%</b></div>`).join('')}
+// only examples the model judges correctly, so each button shows what it says
+function pick(y){const l=S.filter(d=>d.y===y&&M.predict(d.r).k===y);cur=(l[ix[y]++%l.length]||S.find(d=>d.y===y)).r.slice();form();run()}
+$('f').oninput=e=>{cur[+e.target.id.slice(1)]=e.target.value;run()};$('f').onsubmit=e=>e.preventDefault();
+Promise.all(['model.json','samples.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([m,s])=>{M=new Model(m);S=s;const has=[0,1,2,3,4].filter(y=>S.some(d=>d.y===y&&M.predict(d.r).k===y));$('ex').innerHTML=has.map(y=>`<button type="button" data-y="${y}">${NM[y]}</button>`).join('');$('ex').onclick=e=>e.target.dataset.y&&pick(+e.target.dataset.y);$('n').textContent='The other 21 measurements keep the values from the example you started with.';pick(0)}).catch(()=>{$('r').textContent='Not loaded';$('t').textContent='The model file did not load. Reload the page.'});
+}
+</script></body></html>

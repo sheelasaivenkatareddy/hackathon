@@ -1,6 +1,6 @@
 // Shared by the pages and by Node tests: the recurrent model, and account security.
 const CLASSES=['Normal','DoS','Probe','R2L','U2R'];
-const ABOUT=['ordinary traffic','flooding a service so nobody can use it','scanning the network for weak points','trying to get in from outside','a local user trying to gain admin rights'];
+const ABOUT=['ordinary traffic','someone flooding a service so nobody can use it','someone scanning the network for weak points','someone trying to get in from outside','a local user trying to gain admin rights'];
 const SEVERITY=[0,.7,.5,.9,1];
 class Model{
   constructor(j){Object.assign(this,j);this.N=j.w.length;this.pos=new Map(j.cols.map((c,i)=>[c[0]+'|'+(c[1]??''),i]));this.isLog=new Set(j.log)}
