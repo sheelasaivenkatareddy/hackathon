@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beetle-tuned cyber security</title>
+<meta name="claude:search" content="An illustrated research paper website explaining a deep learning cyber security framework with authentication, intrusion detection and risk prediction. Visitors run a live Dung Beetle Optimizer on a cost map, explore the weighted recurrent network and compare every published result by task and metric. Links lead to a live intrusion detection demo and measured test results. Teal desert sky, sand dunes and a large beetle rolling a network ball. Also known as a paper explainer or project page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2a31);--ink:light-dark(#0d2c34,#eaf6f5);--soft:light-dark(#45616a,#a9c6ca);--line:light-dark(#c4d5d7,#2f545c);--sand:light-dark(#ffd577,#4b3a12);--sandink:light-dark(#2b1d00,#ffe7b0);--teal:#08647a;--pink:light-dark(#c2185b,#ff7fae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.2vw,46px);max-width:20em}h3{font-size:23px}
+p{margin:.7em 0 0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(48px,7vw,92px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.scroll{overflow-x:auto}.soft{color:var(--soft)}
+button,select{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:#08647a;color:#fff;min-height:700px;overflow:hidden;padding:0 max(5vw,16px,calc((100vw - 1240px)/2))}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero nav,.intro{position:relative}
+nav{display:flex;gap:6px 26px;padding:14px 0;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline}
+.intro{max-width:590px;padding-top:34px}
+.intro h1{font-size:clamp(36px,4.6vw,52px);line-height:1.03}
+.intro p{font-size:18px;max-width:31em}
+.intro .by{font-size:16px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;background:#ffd577;color:#2b1d00;border-radius:6px;font-weight:700;text-decoration:none}
+.ball{transform-origin:910px 368px;animation:roll 5s cubic-bezier(.2,.6,.2,1) 1}
+@keyframes roll{from{transform:rotate(-80deg)}}
+@media(max-width:940px){.hero{padding-bottom:350px}.hero>svg{top:auto;height:390px}.intro{padding-top:12px;max-width:640px}}
+</style>
+<header class="hero" id="top">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A dung beetle pushing a large ball made of linked network nodes up a sand dune">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08647a"/><stop offset="1" stop-color="#2b97a0"/></linearGradient>
+<linearGradient id="dune" x2="0" y2="1"><stop stop-color="#ffd577"/><stop offset="1" stop-color="#f0ae48"/></linearGradient>
+<linearGradient id="shell" x2="0" y2="1"><stop stop-color="#d81b66"/><stop offset="1" stop-color="#6d0f43"/></linearGradient>
+<clipPath id="bc"><circle cx="910" cy="368" r="172"/></clipPath>
+<clipPath id="sc"><path d="M-62-52C-20-84 74-74 112-14C122 10 104 46 60 56C10 66-50 58-66 40Z"/></clipPath>
+</defs>
+<rect width="1200" height="700" fill="url(#sky)"/>
+<circle cx="1090" cy="120" r="62" fill="#ffe9b3"/>
+<path d="M0 628C240 622 440 600 600 520S920 390 1200 430V700H0Z" fill="#63b3ae"/>
+<path d="M0 648C260 640 470 610 660 548S980 440 1200 486V700H0Z" fill="#d9bd76"/>
+<path d="M0 668C250 662 470 632 660 588S1020 520 1200 470V700H0Z" fill="url(#dune)"/>
+<path d="M0 688C330 692 700 654 1200 560V700H0Z" fill="#d98f35"/>
+<path d="M560 612C700 592 900 548 1040 508C1010 560 800 622 600 632Z" fill="#b9742a" opacity=".55"/>
+<g fill="none" stroke="#3b0a2a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M610 528L560 560L528 612M650 548L640 590L668 606M700 500L760 470L758 424" opacity=".75"/></g>
+<circle cx="910" cy="368" r="172" fill="#0b3f4d"/>
+<g class="ball" id="ball"></g>
+<g clip-path="url(#bc)"><path d="M740 420C800 520 1010 540 1082 300V560H740Z" fill="#04222b" opacity=".45"/></g>
+<path d="M778 290A156 156 0 0 1 930 214" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<g transform="translate(650 502) rotate(-35)">
+<path d="M-66-46C-104-50-126-24-124 4C-122 30-98 46-64 42Z" fill="#8a1450"/>
+<path d="M-120-22C-150-24-172-8-176 14L-160 12L-152 26L-138 20L-122 26Z" fill="#4a0c31"/>
+<circle cx="-134" cy="-6" r="6" fill="#ffd577"/>
+<path d="M-62-52C-20-84 74-74 112-14C122 10 104 46 60 56C10 66-50 58-66 40Z" fill="url(#shell)"/>
+<g clip-path="url(#sc)" fill="none"><path d="M-60-26C0-52 70-44 116-4M-62-2C0-22 70-18 116 14M-62 22C0 8 60 10 100 34" stroke="#4a0c31" stroke-width="4"/><path d="M-46-50C0-74 62-62 92-26" stroke="#ff9dc3" stroke-width="9" stroke-linecap="round"/></g>
+</g>
+<g fill="none" stroke="#5a0f39" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M590 552L566 588L584 622M668 540L690 578L668 612M716 470L728 412L754 392"/></g>
+</svg>
+<nav aria-label="Page"><a href="app.html">Live system</a><a href="model.html">Test results</a><a href="#gates">Framework</a><a href="#optimizer">Optimizer</a><a href="#network">Network</a><a href="#results">Results</a><a href="#data">Data</a><a href="#cite">Cite</a></nav>
+<div class="intro">
+<h1>Dung beetles tune the neural network guarding this system</h1>
+<p>Three checks protect the network: who you are, whether you are intruding, and how risky the traffic is. One recurrent neural network runs all three, with weights set by an algorithm copied from dung beetles.</p>
+<p class="by"><b>A Novel Framework for Securing Information in Cyber Security System using Authentication, Intrusion Detection and Deep Learning-based Risk Prediction Tasks</b><br>R. Lakshman Naik and Dr. Sourabh Jain, IIIT Sonepat. INCET 2024, IEEE.</p>
+<a class="go" href="app.html">Open the live system</a>
+</div>
+</header>
+
+<style>
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:38px;border-top:6px solid var(--ink)}
+.gates>div{padding:26px 28px 6px 0;position:relative}
+.gates>div::before{content:"";position:absolute;top:-16px;left:0;width:26px;height:26px;border-radius:50%;background:var(--pink);border:5px solid var(--bg)}
+.gates strong{display:block;font:700 clamp(44px,6vw,72px)/1 "Familjen Grotesk",sans-serif;margin-top:20px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;margin:16px 0 0;list-style:none}
+.keys li{padding:5px 13px;border:1.5px solid var(--line);border-radius:4px}
+@media(max-width:700px){.gates{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--ink);margin-left:10px}.gates>div{padding:0 0 32px 28px}.gates>div::before{top:2px;left:-16px}.gates strong{margin-top:10px}}
+</style>
+<section class="band" id="gates">
+<h2>Data passes three gates, in order</h2>
+<p>Each gate hands its output to the next. The six user attributes the paper feeds in are:</p>
+<ul class="keys"><li>Username</li><li>Password</li><li>Unique ID</li><li>Public key</li><li>Private key</li><li>Transactions</li></ul>
+<div class="gates">
+<div><h3>Authentication</h3><p>Compares the supplied identity with the records of authorised users, and lets only valid users through.</p><strong>95.47%</strong><span class="soft">accuracy</span></div>
+<div><h3>Intrusion detection</h3><p>Watches the authenticated traffic for malicious actions and policy violations, then sends an alert.</p><strong>94.19%</strong><span class="soft">accuracy</span></div>
+<div><h3>Risk level prediction</h3><p>Looks for patterns linked to risk in what remains, and forecasts the risk level of the network.</p><strong>95.43%</strong><span class="soft">accuracy</span></div>
+</div>
+</section>
+
+<style>
+.opt{background:var(--sand);color:var(--sandink)}
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
+#map{display:block;width:100%;aspect-ratio:1;border-radius:6px;background:#08647a}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#play{background:var(--sandink);color:var(--sand);border-color:var(--sandink)}
+.ctl label{display:flex;align-items:center;gap:10px;font-weight:600}
+input[type=range]{width:120px;height:44px;accent-color:#c2185b}
+.read{display:flex;flex-wrap:wrap;gap:4px 34px}.read div{font-size:15px}.read b{display:block;font:700 38px/1.1 "Familjen Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+#conv{display:block;width:100%;height:170px;margin-top:14px}
+.roles{list-style:none;margin:18px 0 0;padding:0}.roles li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1.5px solid color-mix(in srgb,currentColor 28%,transparent)}
+.roles i{width:20px;height:20px;border-radius:50%;margin-top:4px;border:2px solid #fff}
+.note{font-size:15px}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="band opt" id="optimizer">
+<h2>Release the beetles and watch them find the lowest cost</h2>
+<p>Every point on this map is a pair of network weights between 0.01 and 0.99. Dark teal means low cost. The paper used 10 beetles and 50 iterations, so the demo starts with the same numbers.</p>
+<div class="lab">
+<div>
+<canvas id="map" role="img" aria-label="Cost map with beetles searching for the lowest point"></canvas>
+<div class="ctl"><button id="play">Run</button><button id="step">Step once</button><button id="again">New map</button><label for="pop">Beetles <input type="range" id="pop" min="10" max="40" step="5" value="10"><span id="popn">10</span></label></div>
+<p class="note">The map is invented so the search is visible. It is not the paper's own cost surface. Update rules follow the original Dung Beetle Optimizer (Xue and Shen, 2023).</p>
+</div>
+<div>
+<div class="read" aria-live="off"><div><b id="it">0</b>of 50 iterations</div><div><b id="bc1">0</b>best cost so far</div><div><b id="lo">0</b>lowest on this map</div></div>
+<svg id="conv" role="img" aria-label="Best cost at each iteration"></svg>
+<ul class="roles" id="roles"></ul>
+</div>
+</div>
+</section>
+
+<style>
+.net{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-top:34px}
+.net svg{width:100%;height:auto;display:block}
+.net svg text{font:600 17px Figtree,sans-serif;fill:var(--ink)}
+.eq{font:500 clamp(20px,2.5vw,27px)/1.4 "Familjen Grotesk",sans-serif;margin-top:6px}
+.eq+p{margin-top:4px}.net h3{margin-top:26px}.net h3:first-child{margin-top:0}
+@media(max-width:760px){.net{grid-template-columns:1fr}}
+</style>
+<section class="band" id="network">
+<h2>The network remembers the step before</h2>
+<p>A recurrent network suits risk forecasting because it carries context through time. Training one is hard, since gradients vanish or explode over long sequences. The authors use the beetle search to set the weights, and call the result a Weighted Recurrent Neural Network (WRNN).</p>
+<div class="net">
+<svg viewBox="0 0 640 380" role="img" aria-label="Recurrent network unrolled over three time steps: input feeds the hidden state, which feeds the output and the next hidden state">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--pink)"/></marker></defs>
+<g id="unroll"></g>
+</svg>
+<div>
+<h3>Hidden state</h3><div class="eq">V<sub>q</sub> = f(A<sub>v</sub>[V<sub>q−1</sub>, S<sub>q</sub>] + t<sub>v</sub>)</div><p class="soft">Mixes the previous state with the new input S.</p>
+<h3>Output</h3><div class="eq">L<sub>q</sub> = r(A<sub>l</sub> · V<sub>q</sub> + t<sub>l</sub>)</div><p class="soft">Turns the state into a prediction.</p>
+<h3>What the beetles maximise</h3><div class="eq">A + P + NPV + 1 / FPR</div><p class="soft">Accuracy, precision and negative predictive value go up. False positive rate comes down.</p>
+</div>
+</div>
+</section>
+
+<style>
+.res{background:#08647a;color:#fff}.res :focus-visible{outline-color:#ffd577}
+.pick{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;align-items:end}
+.pick fieldset{border:0;padding:0;margin:0}.pick legend,.pick label{font-weight:600;padding:0 0 6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button[aria-pressed=true]{background:#ffd577;color:#2b1d00;border-color:#ffd577}
+#metric{background:#08647a;color:#fff;min-width:190px}
+#find{font:700 clamp(22px,2.7vw,31px)/1.2 "Familjen Grotesk",sans-serif;margin:34px 0 14px;max-width:32em}
+.row{display:grid;grid-template-columns:128px minmax(0,1fr) 74px;gap:14px;align-items:center;min-height:50px;border-top:1px solid #ffffff40}
+.row .t{position:relative;height:4px;background:#ffffff38}.row .t i{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:-8px;margin-left:-10px;transition:left .4s}
+.row b{text-align:right;font-variant-numeric:tabular-nums}.row.us{font-weight:700}.row.us .t i{background:#ffd577;width:28px;height:28px;top:-12px;margin-left:-14px}
+.ax{display:grid;grid-template-columns:128px minmax(0,1fr) 74px;gap:14px;font-size:15px}.ax div{display:flex;justify-content:space-between}
+details{margin-top:28px}summary{cursor:pointer;font-weight:700;padding:10px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 10px;border-top:1px solid #ffffff40}th:first-child,td:first-child{text-align:left}td:last-child,th:last-child{color:#ffd577;font-weight:700}
+@media(max-width:520px){.row,.ax{grid-template-columns:104px minmax(0,1fr) 58px;gap:12px;font-size:15px}}
+</style>
+<section class="band res" id="results">
+<h2>It leads on accuracy in all three tasks</h2>
+<p>Choose a task, a set of rivals and a measure. Values come from Tables II and III of the paper.</p>
+<div class="pick">
+<fieldset><legend>Task</legend><div class="seg" id="task"></div></fieldset>
+<fieldset><legend>Compare with</legend><div class="seg" id="set"></div></fieldset>
+<div><label for="metric">Measure</label><select id="metric"></select></div>
+</div>
+<div id="find" aria-live="polite"></div>
+<div id="rows"></div><div class="ax"><span></span><div><span id="a0"></span><span id="a1"></span></div><span></span></div>
+<p class="note">The scale is zoomed in to show small gaps. Rival optimizer names follow the paper's tables and charts; its setup section lists different ones.</p>
+<details><summary>Show all ten measures for this selection</summary><div class="scroll"><table id="tab"></table></div></details>
+</section>
+
+<style>
+.src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:34px}
+.src>div{border-top:6px solid var(--teal);padding-top:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px);margin-top:64px}
+.two ul{padding-left:20px;margin:14px 0 0}.two li{margin-bottom:8px}
+@media(max-width:760px){.src,.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="data">
+<h2>Tested on three public datasets</h2>
+<div class="src">
+<div><h3>APA-DDoS</h3><p>3 files with 23 columns, used for detecting intrusions.</p><p><a href="https://www.kaggle.com/datasets/yashwanthkumbam/apaddos-dataset">Open on Kaggle</a></p></div>
+<div><h3>ISCX NSL-KDD 2009</h3><p>8 data files. A newer version of the classic KDD data.</p><p><a href="https://www.unb.ca/cic/datasets/nsl.html">Open at UNB</a></p></div>
+<div><h3>KDD Cup 99</h3><p>One CSV file with 42 columns.</p><p><a href="https://www.kaggle.com/datasets/venkatakanumuru/kddcup99csv">Open on Kaggle</a></p></div>
+</div>
+<div class="two">
+<div><h3>Problems the authors set out to fix</h3><ul><li>Older methods miss new, unseen threats.</li><li>Many security models are expensive to compute.</li><li>Complex data models are hard to work with.</li><li>Accuracy drops on large datasets.</li></ul></div>
+<div><h3>Setup and next step</h3><p>The system was built in Python. Beetle positions were sized by the number of hidden neurons in the network.</p><p>The authors plan to add further deep learning techniques that classify the type of network attack.</p></div>
+</div>
+</section>
+
+<style>
+.cite{background:var(--sand);color:var(--sandink)}
+.cite pre{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:24px 0 16px;padding:20px 0;border-block:2px solid currentColor}
+footer{background:#08647a;color:#fff;padding:30px max(5vw,16px,calc((100vw - 1240px)/2));display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:15px}footer p{margin:0}
+</style>
+<section class="band cite" id="cite">
+<h2>Cite the paper</h2>
+<pre id="bib">@inproceedings{naik2024securing,
+  author    = {Naik, R. Lakshman and Jain, Sourabh},
+  title     = {A Novel Framework for Securing Information in Cyber Security System using Authentication, Intrusion Detection and Deep Learning-based Risk Prediction Tasks},
+  booktitle = {2024 5th International Conference for Emerging Technology (INCET)},
+  address   = {Karnataka, India},
+  year      = {2024},
+  pages     = {1--10},
+  doi       = {10.1109/INCET61516.2024.10593255}
+}</pre>
+<div class="ctl"><button id="copy">Copy citation</button><a class="go" style="margin:0;background:#c2185b;color:#fff" href="https://doi.org/10.1109/INCET61516.2024.10593255">Read it on IEEE Xplore</a></div>
+</section>
+<footer><p>A demonstration built around the published paper. The paper is © 2024 IEEE.</p><p><a href="#top">Back to top</a></p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const D={"II": {"Authentication": {"c": ["EBOA-WRNN", "GMO-WRNN", "POA-WRNN", "GTBO-WRNN", "DBO-WRNN"], "m": {"Accuracy": [90.79320113, 91.21813031, 92.35127479, 94.68838527, 95.4674221], "Sensitivity": [90.65550907, 90.51603905, 91.49232915, 94.9790795, 95.9553696], "Specificity": [90.9352518, 91.94244604, 93.23741007, 94.38848921, 94.96402878], "Precision": [91.16409537, 92.05673759, 93.314367, 94.58333333, 95.15905947], "FPR": [9.064748201, 8.057553957, 6.762589928, 5.611510791, 5.035971223], "FNR": [9.344490934, 9.483960948, 8.507670851, 5.020920502, 4.044630404], "NPV": [90.9352518, 91.94244604, 93.23741007, 94.38848921, 94.96402878], "FDR": [8.835904628, 7.943262411, 6.685633001, 5.416666667, 4.840940526], "F1-Score": [90.90909091, 91.27988748, 92.3943662, 94.78079332, 95.55555556], "MCC": [0.815848671, 0.824485584, 0.84720219, 0.893742947, 0.909347284]}}, "Intrusion Detection": {"c": ["EBOA-WRNN", "GMO-WRNN", "POA-WRNN", "GTBO-WRNN", "DBO-WRNN"], "m": {"Accuracy": [87.03966006, 87.74787535, 91.4305949, 91.78470255, 94.19263456], "Sensitivity": [87.04028021, 87.65323993, 92.29422067, 92.03152364, 93.78283713], "Specificity": [87.03703704, 88.14814815, 87.77777778, 90.74074074, 95.92592593], "Precision": [96.59863946, 96.90222652, 96.96412144, 97.67657993, 98.98336414], "FPR": [12.96296296, 11.85185185, 12.22222222, 9.259259259, 4.074074074], "FNR": [12.95971979, 12.34676007, 7.705779335, 7.968476357, 6.217162872], "NPV": [87.03703704, 88.14814815, 87.77777778, 90.74074074, 95.92592593], "FDR": [3.401360544, 3.097773475, 3.035878565, 2.323420074, 1.01663586], "F1-Score": [91.57070474, 92.04597701, 94.57155675, 94.77006312, 96.31294964], "MCC": [0.655228992, 0.672701393, 0.748064679, 0.764405839, 0.833641262]}}, "Risk Level Prediction": {"c": ["EBOA-WRNN", "GMO-WRNN", "POA-WRNN", "GTBO-WRNN", "DBO-WRNN"], "m": {"Accuracy": [87.85840708, 89.78761062, 91.78761062, 93.46902655, 95.43362832], "Sensitivity": [87.81527531, 89.8401421, 91.8294849, 93.42806394, 95.38188277], "Specificity": [87.90123457, 89.73544974, 91.74603175, 93.50970018, 95.48500882], "Precision": [87.81527531, 89.68085106, 91.69918411, 93.4612651, 95.44969783], "FPR": [12.09876543, 10.26455026, 8.253968254, 6.490299824, 4.514991182], "FNR": [12.18472469, 10.1598579, 8.170515098, 6.571936057, 4.618117229], "NPV": [87.90123457, 89.73544974, 91.74603175, 93.50970018, 95.48500882], "FDR": [12.18472469, 10.31914894, 8.300815892, 6.538734897, 4.550302169], "F1-Score": [87.81527531, 89.76042591, 91.76428825, 93.44466157, 95.41577825], "MCC": [0.757165099, 0.795752179, 0.835751815, 0.869378785, 0.908671421]}}}, "III": {"Authentication": {"c": ["CNN", "LSTM", "GRU", "RNN", "DBO-WRNN"], "m": {"Accuracy": [91.99716714, 94.26345609, 93.98016997, 94.47592068, 95.4674221], "Sensitivity": [92.18967922, 92.60808926, 94.28172943, 94.56066946, 95.9553696], "Specificity": [91.79856115, 95.97122302, 93.66906475, 94.38848921, 94.96402878], "Precision": [92.06128134, 95.95375723, 93.88888889, 94.56066946, 95.15905947], "FPR": [8.201438849, 4.028776978, 6.330935252, 5.611510791, 5.035971223], "FNR": [7.810320781, 7.391910739, 5.718270572, 5.439330544, 4.044630404], "NPV": [91.79856115, 95.97122302, 93.66906475, 94.38848921, 94.96402878], "FDR": [7.938718663, 4.046242775, 6.111111111, 5.439330544, 4.840940526], "F1-Score": [92.12543554, 94.25124202, 94.0848991, 94.56066946, 95.55555556], "MCC": [0.839901787, 0.885859789, 0.879574135, 0.889491587, 0.909347284]}}, "Intrusion Detection": {"c": ["CNN", "LSTM", "GRU", "RNN", "DBO-WRNN"], "m": {"Accuracy": [87.60623229, 89.66005666, 91.64305949, 92.91784703, 94.19263456], "Sensitivity": [87.65323993, 89.92994746, 91.85639229, 93.25744308, 93.78283713], "Specificity": [87.40740741, 88.51851852, 90.74074074, 91.48148148, 95.92592593], "Precision": [96.71497585, 97.06994329, 97.67225326, 97.88602941, 98.98336414], "FPR": [12.59259259, 11.48148148, 9.259259259, 8.518518519, 4.074074074], "FNR": [12.34676007, 10.07005254, 8.143607706, 6.742556918, 6.217162872], "NPV": [87.40740741, 88.51851852, 90.74074074, 91.48148148, 95.92592593], "FDR": [3.285024155, 2.930056711, 2.327746741, 2.113970588, 1.01663586], "F1-Score": [91.96141479, 93.36363636, 94.67509025, 95.51569507, 96.31294964], "MCC": [0.667246631, 0.711794987, 0.761236171, 0.792521274, 0.833641262]}}, "Risk Level Prediction": {"c": ["CNN", "LSTM", "GRU", "RNN", "DBO-WRNN"], "m": {"Accuracy": [89.07964602, 90.7079646, 92.49557522, 94.53097345, 95.43362832], "Sensitivity": [89.02309059, 90.65719361, 92.46891652, 94.56483126, 95.38188277], "Specificity": [89.13580247, 90.75837743, 92.52204586, 94.4973545, 95.48500882], "Precision": [89.05472637, 90.68941009, 92.46891652, 94.46415898, 95.44969783], "FPR": [10.86419753, 9.241622575, 7.477954145, 5.502645503, 4.514991182], "FNR": [10.97690941, 9.342806394, 7.531083481, 5.435168739, 4.618117229], "NPV": [89.13580247, 90.75837743, 92.52204586, 94.4973545, 95.48500882], "FDR": [10.94527363, 9.310589908, 7.531083481, 5.535841022, 4.550302169], "F1-Score": [89.03890567, 90.67329899, 92.46891652, 94.51446831, 95.41577825], "MCC": [0.781589959, 0.814156781, 0.849909624, 0.890619012, 0.908671421]}}}};
+
+/* hero ball: a network on a sphere */
+{let s='';const P=[];for(let i=0;i<30;i++){const z=1-(2*i+1)/30,a=i*2.39996,r=Math.sqrt(1-z*z);P.push([910+158*r*Math.cos(a),368+158*r*Math.sin(a),z])}
+P.forEach((p,i)=>P.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1])<88&&(p[2]>0)===(q[2]>0))s+=`<path d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="${p[2]>0?'#8fe0d8':'#2b7582'}" stroke-width="${p[2]>0?3:2}"/>`}));
+P.sort((a,b)=>a[2]-b[2]).forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]>0?7+p[2]*7:5}" fill="${p[2]>0?(i%4?'#fff':'#ffd577'):'#2b7582'}"/>`);$('ball').innerHTML=s}
+
+/* unrolled network */
+{const n=['q−1','q','q+1'],sub=(a,b)=>`${a}<tspan dy="5" font-size="13">${b}</tspan>`;let s='';
+n.forEach((t,i)=>{const x=120+i*200;s+=`<path d="M${x} 296V232M${x} 148V92" stroke="var(--ink)" stroke-width="3" marker-end="url(#ar)"/><path d="M${x+44} 190H${x+(i<2?152:88)}" stroke="var(--pink)" stroke-width="6" marker-end="url(#ap)"/>
+<rect x="${x-34}" y="300" width="68" height="46" rx="4" fill="#ffd577"/><circle cx="${x}" cy="190" r="42" fill="#08647a"/><rect x="${x-34}" y="40" width="68" height="46" rx="4" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<text x="${x}" y="328" text-anchor="middle" style="fill:#2b1d00">${sub('S',t)}</text><text x="${x}" y="195" text-anchor="middle" style="fill:#fff">${sub('V',t)}</text><text x="${x}" y="68" text-anchor="middle">${sub('L',t)}</text>`});
+s+=`<path d="M10 190H72" stroke="var(--pink)" stroke-width="6" marker-end="url(#ap)"/><text x="120" y="24" text-anchor="middle">Output</text><text x="120" y="371" text-anchor="middle">Input</text><text x="220" y="168" text-anchor="middle" style="fill:var(--pink)">memory</text>`;$('unroll').innerHTML=s}
+
+/* Dung Beetle Optimizer */
+const R=[['Rollers','#c2185b','Push a ball in a straight line by the light. When blocked, they dance and pick a new angle.'],['Brood balls','#ffffff','Eggs laid near the current best spot, in an area that shrinks over time.'],['Foragers','#ffb300','Young beetles that search around the best spot found so far.'],['Thieves','#111111','Go straight to the best spot to steal, with small random jumps.']];
+const lo=.01,hi=.99,MAX=50,clip=v=>Math.min(hi,Math.max(lo,v)),rnd=Math.random,gauss=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.28318*rnd());
+let W,B,best,t,hist,timer=0,low,img,n=10;
+const cost=p=>{let s=1;for(const w of W)s-=w.a*Math.exp(-((p[0]-w.x)**2+(p[1]-w.y)**2)/w.r);return s+.035*Math.sin(p[0]*17)*Math.cos(p[1]*15)};
+const role=i=>i<n*.2?0:i<n*.4?1:i<n*.6?2:3;
+const stops=[[5,58,74],[8,100,122],[43,151,160],[143,205,190],[255,224,150],[240,174,72]];
+function terrain(){
+ W=[{x:.2+rnd()*.6,y:.2+rnd()*.6,a:.88,r:.022}];
+ while(W.length<5){const w={x:.1+rnd()*.8,y:.1+rnd()*.8,a:.35+rnd()*.25,r:.015+rnd()*.025};if(W.every(v=>Math.hypot(v.x-w.x,v.y-w.y)>.26)||rnd()<.02)W.push(w)}
+ const S=240,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),I=g.createImageData(S,S);low=9;const V=[];
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++){const v=cost([lo+(x/(S-1))*(hi-lo),lo+(1-y/(S-1))*(hi-lo)]);V.push(v);if(v<low)low=v}
+ V.forEach((v,i)=>{const u=Math.min(.999,Math.max(0,(v-low)/(1.04-low))),q=Math.floor(u*14)/14*5,k=Math.floor(q),f=q-k,a=stops[k],b=stops[Math.min(5,k+1)];for(let j=0;j<3;j++)I.data[i*4+j]=a[j]+(b[j]-a[j])*f;I.data[i*4+3]=255});
+ g.putImageData(I,0,0);img=c}
+function reset(){stop();t=0;hist=[];best={f:9};B=Array.from({length:n},()=>{const x=[lo+rnd()*(hi-lo),lo+rnd()*(hi-lo)];return{x,p:x,o:x,f:cost(x),d:0}});B.forEach(b=>{if(b.f<best.f)best={x:b.p,f:b.f}});hist.push(best.f)}
+function step(){
+ if(t>=MAX)return;t++;const Rr=1-t/MAX;
+ const worst=B.reduce((a,b)=>b.f>a.f?b:a).p,loc=B.reduce((a,b)=>b.f<a.f?b:a).p,g=best.x,box=c=>c.map(v=>[Math.max(lo,v*(1-Rr)),Math.min(hi,v*(1+Rr))]),bl=box(loc),bg=box(g);
+ B.forEach((b,i)=>{const k=role(i),old=b.p,al=rnd()<.9?1:-1,th=rnd()*Math.PI,dance=rnd()>.9,c1=gauss(),s=.5;
+  const x=old.map((v,d)=>clip(k===0?(dance?v+Math.tan(th)*Math.abs(v-b.o[d]):v+al*.1*b.o[d]*.2+.3*Math.abs(v-worst[d])*(rnd()<.5?-1:1))
+   :k===1?loc[d]+rnd()*(v-bl[d][0])+rnd()*(v-bl[d][1])
+   :k===2?v+c1*(v-bg[d][0])*.5+rnd()*(v-bg[d][1])*.5
+   :g[d]+s*gauss()*(Math.abs(v-loc[d])+Math.abs(v-g[d]))));
+  b.d=Math.atan2(-(x[1]-b.x[1]),x[0]-b.x[0]);b.x=x;b.o=old;const f=cost(x);if(f<b.f){b.f=f;b.p=x}});
+ B.forEach(b=>{if(b.f<best.f)best={x:b.p,f:b.f}});hist.push(best.f)}
+const cv=$('map');
+function draw(){
+ const w=cv.clientWidth,r=Math.min(2,devicePixelRatio||1);if(!w)return;cv.width=cv.height=w*r;const c=cv.getContext('2d');c.scale(r,r);c.imageSmoothingEnabled=true;c.drawImage(img,0,0,w,w);
+ const P=p=>[(p[0]-lo)/(hi-lo)*w,(1-(p[1]-lo)/(hi-lo))*w];
+ const [gx,gy]=P(best.x);
+ B.forEach((b,i)=>{const [x,y]=P(b.x),col=R[role(i)][1],s=w/480;c.save();c.translate(Math.min(w-10,Math.max(10,x)),Math.min(w-10,Math.max(10,y)));c.rotate(b.d);c.scale(s,s);
+  c.strokeStyle='#08222a';c.lineWidth=2;c.beginPath();for(const q of[-6,0,6]){c.moveTo(q,-13);c.lineTo(q,13)}c.stroke();
+  c.fillStyle=col;c.strokeStyle=role(i)===3?'#fff':'#08222a';c.beginPath();c.ellipse(0,0,12,8.5,0,0,7);c.fill();c.stroke();c.beginPath();c.arc(13,0,4.5,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(-12,0);c.lineTo(8,0);c.stroke();c.restore()});
+ c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(gx,gy,22,0,7);c.stroke();
+ c.font='600 15px Figtree,sans-serif';const right=gx>w-110;c.textAlign=right?'right':'left';c.lineWidth=4;c.strokeStyle='#053a4a';c.fillStyle='#fff';const lx=gx+(right?-28:28);c.strokeText('best so far',lx,gy+5);c.fillText('best so far',lx,gy+5);
+ $('it').textContent=t;$('bc1').textContent=best.f.toFixed(3);$('lo').textContent=low.toFixed(3);
+ const e=$('conv'),ew=e.clientWidth,H=170,top=Math.max(hist[0],low+.05),X=i=>4+i/MAX*(ew-12),Y=v=>12+(1-(v-low)/(top-low))*(H-44);
+ let d=`M${X(0)} ${Y(hist[0])}`;hist.forEach((v,i)=>{if(i)d+=`H${X(i)}V${Y(v)}`});
+ e.innerHTML=`<path d="M4 ${Y(low)}H${ew-8}" stroke="currentColor" stroke-dasharray="4 5" opacity=".6"/><path d="${d}" fill="none" stroke="var(--pink)" stroke-width="4"/><circle cx="${X(t)}" cy="${Y(best.f)}" r="6" fill="var(--pink)"/><g fill="currentColor" font-size="14"><text x="4" y="${H-8}">0</text><text x="${ew-8}" y="${H-8}" text-anchor="end">50 iterations</text><text x="${ew-8}" y="14" text-anchor="end">best cost</text></g>`;
+ $('play').textContent=timer?'Pause':t>=MAX?'Run again':'Run'}
+function stop(){clearInterval(timer);timer=0}
+$('roles').innerHTML=R.map(r=>`<li><i style="background:${r[1]}"></i><span><b>${r[0]}.</b> ${r[2]}</span></li>`).join('');
+$('play').onclick=()=>{if(timer)stop();else{if(t>=MAX)reset();timer=setInterval(()=>{step();if(t>=MAX)stop();draw()},170)}draw()};
+$('step').onclick=()=>{stop();if(t>=MAX)reset();step();draw()};
+$('again').onclick=()=>{terrain();reset();draw()};
+$('pop').oninput=e=>{n=+e.target.value;$('popn').textContent=n;reset();draw()};
+terrain();reset();for(let i=0;i<4;i++)step();draw();
+const ro=new ResizeObserver(draw);ro.observe(cv);
+
+/* results */
+const T=Object.keys(D.II),SETS={II:'Other optimizers',III:'Other networks'},bad=['FPR','FNR','FDR'],full={FPR:'False positive rate',FNR:'False negative rate',FDR:'False discovery rate',NPV:'Negative predictive value',MCC:'Matthews correlation','F1-Score':'F1 score'},nm=m=>full[m]||m,M=Object.keys(D.II[T[0]].m);
+let S={t:T[1],s:'III',m:'Accuracy'};
+const seg=(id,o,k)=>{$(id).innerHTML=o.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');$(id).onclick=e=>{const v=e.target.dataset.v;if(v){S[k]=v;show()}}};
+seg('task',T.map(x=>[x,x[0]+x.slice(1).toLowerCase()]),'t');seg('set',Object.entries(SETS),'s');
+$('metric').innerHTML=M.map(m=>`<option value="${m}">${nm(m)}</option>`).join('');$('metric').onchange=e=>{S.m=e.target.value;show()};
+const fm=(m,v)=>m==='MCC'?v.toFixed(3):v.toFixed(2)+'%';
+function show(){
+ $('metric').value=S.m;for(const[i,k]of[['task','t'],['set','s']])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===S[k]);
+ const d=D[S.s][S.t],v=d.m[S.m],low1=bad.includes(S.m),mcc=S.m==='MCC',u=mcc?.05:2,a=Math.max(0,Math.floor((Math.min(...v)-u/2)/u)*u),z=Math.min(mcc?1:100,Math.ceil((Math.max(...v)+u/2)/u)*u);
+ const ours=v[4],riv=v.slice(0,4),br=low1?Math.min(...riv):Math.max(...riv),who=d.c[riv.indexOf(br)],gap=Math.abs(ours-br),win=low1?ours<br:ours>br,g=mcc?gap.toFixed(3):gap.toFixed(2)+' points';
+ $('find').textContent=win?`DBO-WRNN has the best ${nm(S.m).replace(/^[A-Z](?=[a-z])/,c=>S.m==='MCC'?c:c.toLowerCase())}, ${g} ${low1?'below':'above'} ${who}, the closest rival.`:`${who} does better here: its ${nm(S.m).replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase())} is ${g} ${low1?'lower':'higher'} than DBO-WRNN's.`;
+ $('rows').innerHTML=d.c.map((c,i)=>[c,v[i],i===4]).sort((x,y)=>low1?x[1]-y[1]:y[1]-x[1]).map(([c,q,o])=>`<div class="row${o?' us':''}"><span>${c}</span><div class="t"><i style="left:${(q-a)/(z-a)*100}%"></i></div><b>${fm(S.m,q)}</b></div>`).join('');
+ $('a0').textContent=mcc?a.toFixed(2):a+'%';$('a1').textContent=mcc?z.toFixed(2):z+'%';
+ $('tab').innerHTML=`<thead><tr><th>Measure</th>${d.c.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><td>${nm(m)}</td>${d.m[m].map(q=>`<td>${fm(m,q)}</td>`).join('')}</tr>`).join('')}</tbody>`}
+show();
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('bib').textContent);b.textContent='Citation copied'}catch{const r=document.createRange();r.selectNodeContents($('bib'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy citation',2500)};
+}
+</script>
+</body>
+</html>

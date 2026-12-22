@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Live security system</title>
+<meta name="claude:search" content="A working security demo. Visitors create an account or use a demo account, watch real recorded network traffic get classified live by a recurrent neural network, edit a connection to see the result change, check a CSV file and review a tamper-evident activity log. Teal and sand colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap"><link rel="stylesheet" href="site.css">
+<style>
+.door{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px)}.door form{display:grid;gap:14px;max-width:420px;margin-top:20px}
+#steps{list-style:none;padding:0;margin:20px 0 0}#steps li{padding:12px 0 12px 34px;border-top:1px solid var(--line);position:relative}#steps li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:12px;border:2px solid var(--soft);border-radius:50%}#steps li.ok::before{background:var(--c0);border-color:var(--c0)}#steps li.no::before{background:var(--c1);border-color:var(--c1)}#steps small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+#msg{font-weight:600;min-height:1.5em}
+.sum{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:22px;align-items:end}.sum span{display:block;font-size:15px}
+#meter{height:16px;background:color-mix(in srgb,currentColor 18%,transparent);border-radius:3px;margin-top:12px}#meter i{display:block;height:100%;width:0;background:var(--c1);border-radius:3px;transition:width .4s}
+#tl{display:flex;align-items:flex-end;gap:2px;height:110px;margin:26px 0 6px;border-bottom:2px solid var(--line)}#tl i{flex:1;min-height:3px}
+.tag{font-weight:700}.tag::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--k);margin-right:8px}
+.ins{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(26px,5vw,64px);margin-top:20px}.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
+.pb{display:grid;grid-template-columns:70px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-top:9px}.pb div{height:16px;background:var(--line);border-radius:3px}.pb div i{display:block;height:100%;border-radius:3px;background:var(--k)}.pb b{text-align:right}
+.st{display:grid;grid-template-columns:124px repeat(32,minmax(0,1fr));gap:1px;align-items:center;margin-top:5px;font-size:14px}.st i{height:22px}
+textarea{min-height:130px;padding:12px;font:14px/1.4 ui-monospace,Menlo,monospace}
+.view{padding-top:28px}@media(max-width:760px){.door,.ins{grid-template-columns:1fr}.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sum>div:first-child{grid-column:1/-1}.st{grid-template-columns:92px repeat(32,minmax(0,1fr))}}
+</style></head><body>
+<header class="top"><nav aria-label="Site"><a href="index.html">The paper</a><a href="app.html" aria-current="page">Live system</a><a href="model.html">Test results</a></nav>
+<div class="lead"><h1 id="ttl">Sign in to pass the first gate</h1><p id="sub">Your password unlocks a private key, and the key signs a random challenge. The system lets you in only if the signature matches your public key.</p></div></header>
+<main class="band">
+<noscript>This page needs JavaScript.</noscript>
+<section id="door" class="door"><div>
+<div class="bar"><button id="mIn" aria-pressed="true">Sign in</button><button id="mUp" aria-pressed="false">Create account</button></div>
+<form id="f"><label for="user">Username<input id="user" autocomplete="username" maxlength="30" required></label><label for="pw">Password<input id="pw" type="password" autocomplete="current-password" minlength="8" required></label><button class="main" id="go">Sign in</button><div id="msg" role="status"></div></form>
+<p><button id="demo">Continue with a demo account</button></p>
+<p class="note">Accounts stay in this browser and are never sent anywhere. Don't use a password you use elsewhere.</p></div>
+<div><h2>What happens at this gate</h2><ol id="steps"></ol></div></section>
+
+<section id="sys" hidden>
+<div class="bar" style="justify-content:space-between"><div class="bar" id="tabs" role="tablist"></div><div class="bar"><span id="who"></span><button id="out">Sign out</button></div></div>
+
+<div class="view" id="v-monitor">
+<div class="bar"><button class="main" id="run">Start traffic</button><label for="mix" style="display:flex;gap:10px;align-items:center">Traffic <select id="mix" style="width:auto;margin:0"><option value="-1">Mixed, as recorded</option><option value="0">Normal only</option><option value="1">DoS attack</option><option value="2">Probe attack</option><option value="3">R2L attack</option></select></label><button id="clr">Clear</button></div>
+<div class="sum" style="margin-top:28px"><div><span>Risk level now</span><div class="big" id="lvl">Low</div><div id="meter"><i></i></div></div><div><div class="big" id="n0">0</div><span>connections checked</span></div><div><div class="big" id="n1">0</div><span>flagged as intrusions</span></div><div><div class="big" id="n2">0</div><span>match the dataset label</span></div></div>
+<div id="tl" role="img" aria-label="Risk of the latest 60 connections"></div><p class="note">Risk of the latest 60 connections. Risk level now is the average of the latest 20.</p>
+<div class="scroll" style="margin-top:20px"><table><thead><tr><th>Protocol</th><th>Service</th><th>Bytes sent</th><th>Result</th><th>Risk</th><th>Dataset label</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">This replays 400 records from the official NSL-KDD test file, which the model never saw in training. It does not read your own network.</p></div>
+
+<div class="view" id="v-inspect" hidden><div class="bar"><h2>Change a connection and watch the result</h2></div>
+<div class="bar" style="margin-top:16px"><span>Load a recorded</span><button data-l="0">Normal</button><button data-l="1">DoS</button><button data-l="2">Probe</button><button data-l="3">R2L</button><button data-l="4">U2R</button></div>
+<div class="ins"><div class="flds" id="flds"></div><div><div class="big" id="ir"></div><p id="ia"></p><div id="ip"></div><h3 style="margin-top:28px">Network memory after each step</h3><p class="note">32 hidden neurons. Pink is positive, teal is negative.</p><div id="is"></div></div></div></div>
+
+<div class="view" id="v-file" hidden><h2>Check a whole file</h2><p>Choose a CSV in NSL-KDD format: 41 columns per row, with an optional label in column 42. The file is read in your browser and is not uploaded.</p>
+<div class="bar" style="margin:18px 0"><input type="file" id="file" accept=".csv,.txt" aria-label="CSV file" style="width:auto;max-width:100%;padding-top:8px"><button id="ex">Load 50 example rows</button></div>
+<label for="txt">Or paste rows here</label><textarea id="txt" spellcheck="false"></textarea><div class="bar" style="margin-top:12px"><button class="main" id="chk">Check rows</button><button id="cpy" hidden>Copy results as CSV</button></div><div id="fr" role="status" style="margin-top:22px"></div></div>
+
+<div class="view" id="v-log" hidden><h2>Activity log</h2><p>Each entry stores a hash of the one before it. If anyone edits an old entry, the chain breaks.</p><div class="bar" style="margin-top:16px"><button class="main" id="ver">Verify the chain</button><button id="tam">Tamper with an entry</button><b id="vr" role="status"></b></div><div class="scroll" style="margin-top:18px"><table><thead><tr><th>Time</th><th>User</th><th>Event</th><th>Hash</th></tr></thead><tbody id="lg"></tbody></table></div></div>
+</section></main>
+<footer class="top foot">A demonstration built around the INCET 2024 paper. Not for protecting real systems.</footer>
+<script src="core.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),mem={};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):mem[k]??d}catch{return mem[k]??d}},save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let model,data,me=null,up=false,fails=0,until=0;
+const ready=Promise.all(['model.json','samples.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()}))).then(([m,s])=>{model=new Model(m);data=s});
+ready.catch(()=>{$('msg').textContent='The model file did not load. Check the connection and reload the page.'});
+/* log */
+let q=Promise.resolve();const log=ev=>q=q.then(async()=>{const l=load('dbo-log',[]),e={t:new Date().toISOString(),u:me?.name||'guest',ev,p:l.at(-1)?.h||'start'};e.h=await sha(e.p+e.t+e.u+e.ev);l.push(e);save('dbo-log',l.slice(-200));drawLog()});
+function drawLog(){$('lg').innerHTML=load('dbo-log',[]).slice(-40).reverse().map(e=>`<tr><td>${esc(new Date(e.t).toLocaleString())}</td><td>${esc(e.u)}</td><td>${esc(e.ev)}</td><td>${esc(e.h.slice(0,16))}</td></tr>`).join('')}
+$('ver').onclick=async()=>{await q;const l=load('dbo-log',[]);let bad=-1;for(let i=0;i<l.length&&bad<0;i++){const e=l[i];if((i&&e.p!==l[i-1].h)||e.h!==await sha(e.p+e.t+e.u+e.ev))bad=i}$('vr').textContent=bad<0?`Chain intact, ${l.length} entries checked`:`Chain broken: "${l[bad].ev}" was changed`};
+$('tam').onclick=async()=>{await q;const l=load('dbo-log',[]);if(!l.length)return;if(l[0].o){l[0].ev=l[0].o;delete l[0].o;$('tam').textContent='Tamper with an entry';$('vr').textContent='Entry restored'}else{l[0].o=l[0].ev;l[0].ev='Edited by an attacker';$('tam').textContent='Undo the tampering';$('vr').textContent='Oldest entry edited. Now verify the chain.'}save('dbo-log',l);drawLog()};
+if(load('dbo-log',[])[0]?.o)$('tam').textContent='Undo the tampering';
+/* gate one */
+const ST=[['Username','Look up the stored record'],['Password','Stretch it 210,000 times into a key'],['Private key','Unlock it with that key'],['Challenge','Sign 32 random bytes'],['Public key','Check the signature'],['Unique ID','Open the session']];
+const steps=(n=0,info=[],bad=false)=>$('steps').innerHTML=ST.map((s,i)=>`<li class="${i<n?'ok':i===n&&bad?'no':''}"><b>${s[0]}</b><small>${esc(info[i]||s[1])}</small></li>`).join('');steps();
+const mode=v=>{up=v;$('mIn').setAttribute('aria-pressed',!v);$('mUp').setAttribute('aria-pressed',v);$('go').textContent=v?'Create account':'Sign in';$('pw').autocomplete=v?'new-password':'current-password';$('msg').textContent=''};
+$('mIn').onclick=()=>mode(false);$('mUp').onclick=()=>mode(true);
+async function enter(u,r){await ready;steps(6,[u.name+' found','Key derived','Unlocked','Signed '+r.challenge.slice(0,24)+'…','Signature valid: '+r.signature.slice(0,24)+'…',u.id]);me=u;fails=0;log('Signed in');$('msg').textContent='Signature valid. Opening the system.';await new Promise(f=>setTimeout(f,1300));$('door').hidden=true;$('sys').hidden=false;$('who').textContent=`${u.name}, ID ${u.id}`;$('ttl').textContent='Traffic passes the other two gates here';$('sub').textContent='The recurrent network checks each connection for intrusion, then turns its answer into a risk level.';$('pw').value='';tab('monitor');inspect(1)}
+$('f').onsubmit=async e=>{e.preventDefault();const n=$('user').value.trim(),p=$('pw').value,us=load('dbo-users',{}),k='u:'+n.toLowerCase();if(!n)return;
+ if(Date.now()<until){$('msg').textContent=`Too many wrong attempts. Try again in ${Math.ceil((until-Date.now())/1000)} seconds.`;return}
+ $('go').disabled=true;try{
+ if(up){if(us[k]){$('msg').textContent='That username is taken. Choose another or sign in.';return}$('msg').textContent='Creating your key pair';us[k]=await createUser(n,p);save('dbo-users',us);log('Account created: '+n)}
+ $('msg').textContent='Checking';const u=us[k],r=u&&await verifyUser(u,p);
+ if(!r){fails++;log('Failed sign-in: '+n);steps(u?2:0,[],true);if(fails>=5){until=Date.now()+30000;fails=0;$('msg').textContent='Five wrong attempts. Sign-in is locked for 30 seconds.'}else $('msg').textContent='Username or password is wrong.';return}
+ await enter(u,r)}catch(x){$('msg').textContent='Sign-in could not finish. Reload the page and try again.'}finally{$('go').disabled=false}};
+$('demo').onclick=async()=>{$('demo').disabled=true;try{$('msg').textContent='Creating a temporary key pair';const p=hex(crypto.getRandomValues(new Uint8Array(12))),u=await createUser('Demo visitor',p);await enter(u,await verifyUser(u,p))}catch{$('msg').textContent='The demo could not start. Reload the page and try again.'}finally{$('demo').disabled=false}};
+$('out').onclick=()=>{stop();log('Signed out');me=null;$('sys').hidden=true;$('door').hidden=false;steps();$('msg').textContent='You are signed out.';$('ttl').textContent='Sign in to pass the first gate'};
+/* tabs */
+const TB={monitor:'Live traffic',inspect:'Inspect one',file:'Check a file',log:'Activity log'};
+$('tabs').innerHTML=Object.entries(TB).map(([k,v])=>`<button role="tab" data-t="${k}">${v}</button>`).join('');$('tabs').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+function tab(t){for(const k in TB)$('v-'+k).hidden=k!==t;for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.t===t);if(t==='log')drawLog()}
+const tag=k=>`<span class="tag" style="--k:var(--c${k})">${CLASSES[k]}</span>`;
+/* monitor */
+let timer=0,H=[],cnt=[0,0,0],at=0;
+function tick(){const m=+$('mix').value,pool=m<0?data:data.filter(d=>d.y===m),d=pool[at++%pool.length],r=model.predict(d.r);cnt[0]++;if(r.k)cnt[1]++;if((r.k>0)===(d.y>0))cnt[2]++;H.push({d,r});if(H.length>60)H.shift();show()}
+function show(){const l=H.slice(-20),a=l.length?l.reduce((s,h)=>s+h.r.risk,0)/l.length:0;$('lvl').textContent=level(a);$('meter').firstChild.style.width=a+'%';$('n0').textContent=cnt[0];$('n1').textContent=cnt[1];$('n2').textContent=cnt[0]?(cnt[2]/cnt[0]*100).toFixed(0)+'%':'0';
+ $('tl').innerHTML=Array.from({length:60},(_,i)=>{const h=H[i-(60-H.length)];return`<i style="height:${h?Math.max(3,h.r.risk):0}%;background:${h?`var(--c${h.r.k})`:'transparent'}"></i>`}).join('');
+ $('rows').innerHTML=H.slice(-10).reverse().map(({d,r})=>`<tr><td>${esc(d.r[1])}</td><td>${esc(d.r[2])}</td><td>${Number(d.r[4]).toLocaleString()}</td><td>${tag(r.k)}</td><td>${r.risk.toFixed(0)}, ${r.level}</td><td>${CLASSES[d.y]}${d.y?` (${esc(d.a)})`:''}${(r.k>0)===(d.y>0)?'':', <b>missed</b>'.replace('missed',d.y?'missed':'false alarm')}</td></tr>`).join('')}
+function stop(){if(timer)log(`Traffic check stopped: ${cnt[0]} connections, ${cnt[1]} flagged`);clearInterval(timer);timer=0;$('run').textContent='Start traffic'}
+$('run').onclick=()=>{if(timer)stop();else{log('Traffic check started');timer=setInterval(tick,450);tick();$('run').textContent='Pause traffic'}};
+$('clr').onclick=()=>{H=[];cnt=[0,0,0];show()};$('mix').onchange=()=>at=0;show();
+/* inspect */
+const FL=[[1,'Protocol'],[2,'Service'],[3,'Connection flag'],[0,'Duration (seconds)'],[4,'Bytes sent'],[5,'Bytes received'],[10,'Failed logins'],[11,'Logged in (0 or 1)'],[22,'Connections to same host'],[24,'SYN error rate (0 to 1)'],[28,'Same service rate (0 to 1)'],[32,'Host service count']];let cur;const nx=[0,0,0,0,0];
+function inspect(y){const p=data.filter(d=>d.y===y);cur=p[nx[y]++%p.length].r.slice();const opt=i=>model.cols.filter(c=>c[0]===i).map(c=>c[1]);
+ $('flds').innerHTML=FL.map(([i,l])=>`<label for="g${i}">${l}${i>0&&i<4?`<select id="g${i}">${[...new Set([...opt(i),cur[i]])].map(o=>`<option${o===cur[i]?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input id="g${i}" type="number" min="0" step="any" value="${esc(cur[i])}">`}</label>`).join('');res()}
+$('flds').oninput=e=>{cur[+e.target.id.slice(1)]=e.target.value;res()};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>inspect(+b.dataset.l));
+function res(){const r=model.predict(cur);$('ir').textContent=r.k?CLASSES[r.k]+' attack':'Normal';$('ia').textContent=`${r.level} risk, score ${r.risk.toFixed(0)} of 100. The model reads this as ${ABOUT[r.k]}.`;
+ $('ip').innerHTML=r.p.map((v,i)=>`<div class="pb"><span>${CLASSES[i]}</span><div><i style="width:${v*100}%;--k:var(--c${i})"></i></div><b>${(v*100).toFixed(1)}%</b></div>`).join('');
+ $('is').innerHTML=['Connection','Content','Time traffic','Host traffic'].map((n,s)=>`<div class="st"><span>${n}</span>${r.states[s].map(v=>`<i style="background:color-mix(in srgb,${v>0?'#d81b66':'#1b8a8f'} ${Math.abs(v*100).toFixed(0)}%,var(--line))"></i>`).join('')}</div>`).join('')}
+/* file */
+let outCsv='';const isN=l=>/^normal\.?$/i.test(l);
+function check(t){const rows=t.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(',').map(c=>c.trim().replace(/^"|"$/g,'')));if(rows[0]&&rows[0][0]&&isNaN(rows[0][0]))rows.shift();const ok=rows.filter(r=>r.length>=41&&!isNaN(r[0])&&!isNaN(r[4])).slice(0,50000),skip=rows.length-ok.length;
+ if(!ok.length){$('fr').textContent='No usable rows found. Each row needs 41 comma-separated values, starting with duration, protocol, service and flag.';$('cpy').hidden=true;return}
+ const c=[0,0,0,0,0];let lab=0,hit=0,risk=0;const o=['row,result,risk_score,risk_level'];ok.forEach((r,i)=>{const p=model.predict(r);c[p.k]++;risk+=p.risk;if(r[41]&&isNaN(r[41])){lab++;if((p.k===0)===isN(r[41]))hit++}o.push([i+1,CLASSES[p.k],p.risk.toFixed(1),p.level])});outCsv=o.join('\n');$('cpy').hidden=false;
+ $('fr').innerHTML=`<h3>${(ok.length-c[0]).toLocaleString()} of ${ok.length.toLocaleString()} connections look like intrusions</h3><p>Average risk ${(risk/ok.length).toFixed(0)} of 100, ${level(risk/ok.length)}.${lab?` Compared with the ${lab.toLocaleString()} labels in the file, ${(hit/lab*100).toFixed(1)}% were judged correctly as normal or attack.`:''}${skip?` ${skip.toLocaleString()} rows were skipped.`:''}</p>`+c.map((v,i)=>`<div class="pb" style="max-width:640px"><span>${CLASSES[i]}</span><div><i style="width:${v/ok.length*100}%;--k:var(--c${i})"></i></div><b>${v.toLocaleString()}</b></div>`).join('');log(`File checked: ${ok.length} rows, ${ok.length-c[0]} flagged`)}
+$('chk').onclick=()=>check($('txt').value);$('ex').onclick=()=>{const t=data.slice(0,50).map(d=>[...d.r,d.a].join(',')).join('\n');$('txt').value=t;check(t)};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){$('fr').textContent='Checking '+f.name;const t=await f.text();setTimeout(()=>check(t),30)}};
+$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(outCsv);$('cpy').textContent='Results copied'}catch{$('txt').value=outCsv;$('txt').select();$('cpy').textContent='Results are in the box, copy them'}setTimeout(()=>$('cpy').textContent='Copy results as CSV',2500)};
+}
+</script></body></html>

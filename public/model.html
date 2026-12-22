@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Measured test results</title>
+<meta name="claude:search" content="Measured results of the site's own recurrent intrusion detection model on NSL-KDD: comparison with other models on two tests, attack types found and missed, optimizer progress and differences from the paper. Teal and sand colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap"><link rel="stylesheet" href="site.css">
+<style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px);margin-top:26px}.r{display:grid;grid-template-columns:150px minmax(0,1fr) 66px;gap:12px;align-items:center;margin-top:12px}.r div{height:20px;background:var(--line);border-radius:3px}.r i{display:block;height:100%;background:var(--c0);border-radius:3px}.r.us{font-weight:700}.r.us i{background:var(--c1)}.r b{text-align:right}li{margin-top:8px;max-width:66ch}@media(max-width:760px){.two{grid-template-columns:1fr}.r{grid-template-columns:120px minmax(0,1fr) 62px}}</style></head><body>
+<header class="top"><nav aria-label="Site"><a href="index.html">The paper</a><a href="app.html">Live system</a><a href="model.html" aria-current="page">Test results</a></nav>
+<div class="lead"><h1>Near perfect on familiar attacks, weaker on new ones</h1><p>These are measured results for the model running on this site. They are separate from the numbers in the paper. The model was trained on 88,181 NSL-KDD records.</p></div></header>
+<main>
+<section class="band"><h2>Accuracy on two tests</h2><div class="two"><div><h3>Held-out records</h3><p class="soft" id="s1"></p><div id="a1"></div></div><div><h3>Official test file</h3><p class="soft" id="s2"></p><div id="a2"></div></div></div>
+<p style="margin-top:26px">Tuning with the beetle optimizer changed little here. It cut false alarms on the held-out records from 44 to 34. On the official test it scored slightly below the untuned network, and the decision tree scored highest.</p>
+<div class="scroll" style="margin-top:22px"><table id="t"></table></div></section>
+<section class="band sand"><h2>What it finds and what it misses</h2><p>Share of each traffic type in the official test file that was judged correctly as normal or attack.</p><div id="c" style="max-width:820px;margin-top:18px"></div><p style="margin-top:22px">R2L attacks are the weak point. They look like ordinary logins, and training data has very few of them.</p></section>
+<section class="band"><h2>How this model relates to the paper</h2><ul>
+<li>Same idea: a recurrent network, with one weight per hidden neuron between 0.01 and 0.99, tuned by 10 beetles over 50 iterations.</li>
+<li>Each record is read in four steps: connection, content, time traffic and host traffic.</li>
+<li>The paper's objective adds 1 / FPR. That term grows without limit as false alarms near zero, so this model uses 1 − FPR.</li>
+<li>Public traffic data has no usernames or keys. Authentication here uses real cryptography, not the neural network.</li>
+<li>The risk score is this site's own rule. It weighs each attack probability by severity: Probe 0.5, DoS 0.7, R2L 0.9, U2R 1.</li></ul></section></main>
+<footer class="top foot">Data: NSL-KDD, Canadian Institute for Cybersecurity, University of New Brunswick.</footer>
+<script>
+{const $=i=>document.getElementById(i),pc=v=>(v*100).toFixed(2)+'%';
+fetch('metrics.json').then(r=>r.json()).then(m=>{const n=v=>v.toLocaleString('en-US');$('s1').textContent=n(m.sizes.holdout)+' records from the training file, not used in training.';$('s2').textContent=n(m.sizes.official)+' records, including attack types never seen in training.';
+for(const[k,e]of[['holdout','a1'],['official','a2']])$(e).innerHTML=Object.entries(m[k]).map(([a,v],i)=>`<div class="r${i?'':' us'}"><span>${a}</span><div><i style="width:${v.acc*100}%"></i></div><b>${pc(v.acc)}</b></div>`).join('');
+$('t').innerHTML='<thead><tr><th>WRNN (DBO)</th><th>Precision</th><th>Sensitivity</th><th>Specificity</th><th>NPV</th><th>FPR</th><th>F1 score</th></tr></thead><tbody>'+[['holdout','Held-out records'],['official','Official test file']].map(([k,l])=>{const v=m[k]['WRNN (DBO)'];return`<tr><td>${l}</td>${['prec','sens','spec','npv','fpr','f1'].map(q=>`<td>${pc(v[q])}</td>`).join('')}</tr>`}).join('')+'</tbody>';
+$('c').innerHTML=['Normal','DoS','Probe','R2L','U2R'].map((l,i)=>{const r=m.official_cm[i],s=r.reduce((a,b)=>a+b),h=i?s-r[0]:r[0];return`<div class="r"><span>${l}</span><div><i style="width:${h/s*100}%"></i></div><b>${(h/s*100).toFixed(1)}%</b></div>`}).join('')}).catch(()=>{$('s1').textContent='The results file did not load. Reload the page.'})}
+</script></body></html>
